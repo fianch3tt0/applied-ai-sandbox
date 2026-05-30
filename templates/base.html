@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Sandbox Notes{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    nav { display: flex; gap: 1rem; justify-content: flex-end; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    nav a { color: #1a2540; text-decoration: none; }
+    nav span { color: #666; }
+    a.btn { display: inline-block; background: #1a2540; color: #fff; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; }
+    .flash { color: #b00020; margin-bottom: 1rem; }
+    {% block extra_style %}{% endblock %}
+  </style>
+</head>
+<body>
+  <nav>
+    {% if current_user.is_authenticated %}
+      <span>{{ current_user.username }}</span>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+  </nav>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for msg in messages %}
+        <p class="flash">{{ msg }}</p>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</body>
+</html>
