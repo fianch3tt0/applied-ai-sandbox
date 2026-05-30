@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Login · Sandbox{% endblock %}
+{% block extra_style %}
+  label { display: block; margin: 1rem 0 0.25rem; font-weight: 600; }
+  input { width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 6px; font: inherit; box-sizing: border-box; }
+  .actions { margin-top: 1.5rem; }
+  button { background: #1a2540; color: #fff; padding: 0.5rem 1.25rem; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
+  .hint { color: #555; font-size: 0.9rem; margin-top: 1.5rem; }
+{% endblock %}
+{% block content %}
+  <h1>Login</h1>
+  <form method="POST" style="max-width: 400px;">
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" value="{{ username or '' }}" autocomplete="username">
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password">
+
+    <div class="actions">
+      <button type="submit">Login</button>
+    </div>
+  </form>
+  <p class="hint">No account? <a href="{{ url_for('register') }}">Register</a></p>
+{% endblock %}
