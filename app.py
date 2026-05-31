@@ -26,7 +26,11 @@ def create_app() -> Flask:
             title = (request.form.get("title") or "").strip()
             body = (request.form.get("body") or "").strip()
             # TASK 01 will add validation here.
-            app.notes.append({"title": title, "body": body})
+            checkbox_tags = request.form.getlist("tags")
+            custom_raw = (request.form.get("custom_tags") or "").strip()
+            custom_tags = [t.strip() for t in custom_raw.split(",") if t.strip()]
+            tags = list(dict.fromkeys(checkbox_tags + custom_tags))
+            app.notes.append({"title": title, "body": body, "tags": tags})
             return redirect(url_for("home"))
         return render_template("new_note.html")
 
