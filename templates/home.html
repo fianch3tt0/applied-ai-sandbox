@@ -24,6 +24,14 @@
       <div class="note">
         <h3>{{ note.title }}</h3>
         <p>{{ note.body }}</p>
+        <form method="POST" action="{{ url_for('pin_note', idx=note.idx) }}" style="display:inline;">
+          <button type="submit"
+            style="cursor:pointer; border:none; border-radius:4px; padding:0.25rem 0.75rem;
+                   background:{{ '#f0c040' if note.pinned else '#eee' }};
+                   font-weight:{{ 'bold' if note.pinned else 'normal' }};">
+            {{ '📌 Pinned' if note.pinned else 'Pin' }}
+          </button>
+        </form>
       </div>
     {% endfor %}
   {% else %}
