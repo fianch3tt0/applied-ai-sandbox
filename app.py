@@ -18,7 +18,9 @@ def create_app() -> Flask:
 
     @app.route("/")
     def home():
-        return render_template("home.html", notes=app.notes)
+        indexed = [{"idx": i, **note} for i, note in enumerate(app.notes)]
+        indexed.sort(key=lambda n: not n.get("pinned", False))
+        return render_template("home.html", notes=indexed)
 
     @app.route("/notes/new", methods=["GET", "POST"])
     def new_note():
@@ -26,9 +28,15 @@ def create_app() -> Flask:
             title = (request.form.get("title") or "").strip()
             body = (request.form.get("body") or "").strip()
             # TASK 01 will add validation here.
-            app.notes.append({"title": title, "body": body})
+            app.notes.append({"title": title, "body": body, "pinned": False})
             return redirect(url_for("home"))
         return render_template("new_note.html")
+
+    @app.route("/notes/<int:idx>/pin", methods=["POST"])
+    def pin_note(idx):
+        if 0 <= idx < len(app.notes):
+            app.notes[idx]["pinned"] = not app.notes[idx].get("pinned", False)
+        return redirect(url_for("home"))
 
     # TASK 02 will add a /notes/<idx>/delete route here.
 
