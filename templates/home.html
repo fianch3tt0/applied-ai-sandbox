@@ -10,6 +10,11 @@
     .note { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem; }
     .note h3 { margin: 0 0 0.5rem; }
     a.btn { display: inline-block; background: #1a2540; color: #fff; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; }
+    .note-title { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.5rem; }
+    .note-title h3 { margin: 0; }
+    .tag { background: #e8edf5; color: #1a2540; font-size: 0.75rem; font-weight: 600; padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid #c5cfe0; }
+    .filter-bar { margin: 1.25rem 0 0.75rem; display: flex; gap: 0.5rem; align-items: center; }
+    .filter-bar input { padding: 0.4rem 0.75rem; border: 1px solid #ccc; border-radius: 6px; font: inherit; width: 220px; }
   </style>
 </head>
 <body>
@@ -19,15 +24,38 @@
   <a class="btn" href="{{ url_for('new_note') }}">+ New note</a>
 
   <h2 style="margin-top: 2rem;">Your notes ({{ notes|length }})</h2>
+
+  {% if notes %}
+  <div class="filter-bar">
+    <label for="tag-filter">Filter by tag:</label>
+    <input id="tag-filter" type="text" placeholder="e.g. work" oninput="filterNotes(this.value)">
+  </div>
+  {% endif %}
+
   {% if notes %}
     {% for note in notes %}
-      <div class="note">
-        <h3>{{ note.title }}</h3>
+      <div class="note" data-tags="{{ note.tags | join(',') | lower }}">
+        <div class="note-title">
+          <h3>{{ note.title }}</h3>
+          {% for tag in note.tags %}
+            <span class="tag">{{ tag }}</span>
+          {% endfor %}
+        </div>
         <p>{{ note.body }}</p>
       </div>
     {% endfor %}
   {% else %}
     <p>No notes yet.</p>
   {% endif %}
+
+  <script>
+    function filterNotes(query) {
+      var q = query.trim().toLowerCase();
+      document.querySelectorAll('.note').forEach(function(el) {
+        var tags = el.dataset.tags || '';
+        el.style.display = (!q || tags.split(',').some(function(t) { return t.trim() === q; })) ? '' : 'none';
+      });
+    }
+  </script>
 </body>
 </html>

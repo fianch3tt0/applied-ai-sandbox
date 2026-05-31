@@ -6,7 +6,11 @@
   <style>
     body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
     label { display: block; margin: 1rem 0 0.25rem; font-weight: 600; }
-    input, textarea { width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+    input[type="text"], textarea { width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+    .tag-section { margin-top: 1rem; }
+    .tag-checkboxes { display: flex; gap: 1rem; margin: 0.4rem 0 0.75rem; }
+    .tag-checkboxes label { font-weight: normal; margin: 0; display: flex; align-items: center; gap: 0.3rem; cursor: pointer; }
+    .tag-hint { font-size: 0.85rem; color: #666; margin-bottom: 0.25rem; }
     .actions { margin-top: 1.5rem; }
     button { background: #1a2540; color: #fff; padding: 0.5rem 1.25rem; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
     a { color: #555; margin-left: 1rem; }
@@ -23,6 +27,16 @@
 
     <label for="body">Body</label>
     <textarea id="body" name="body" rows="6">{{ body or '' }}</textarea>
+
+    <div class="tag-section">
+      <label>Tags</label>
+      <div class="tag-checkboxes">
+        <label><input type="checkbox" name="tags" value="work"> work</label>
+        <label><input type="checkbox" name="tags" value="personal"> personal</label>
+      </div>
+      <p class="tag-hint">Add more tags (comma-separated):</p>
+      <input type="text" name="custom_tags" placeholder="e.g. urgent, ideas, school">
+    </div>
 
     <div class="actions">
       <button type="submit">Save note</button>
